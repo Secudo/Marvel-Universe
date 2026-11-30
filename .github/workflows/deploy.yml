@@ -1,5 +1,5 @@
 
-name: Marvel Cinematic Archive
+name: Deploy Marvel Universe
 
 on:
   push:
@@ -55,4 +55,3 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
-
