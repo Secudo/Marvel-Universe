@@ -29,11 +29,14 @@ jobs:
         with:
           node-version: 20
 
+      - name: Enable Corepack
+        run: corepack enable
+
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: corepack yarn install --immutable
 
       - name: Build Quasar
-        run: yarn quasar build
+        run: corepack yarn quasar build
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
@@ -52,3 +55,4 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
